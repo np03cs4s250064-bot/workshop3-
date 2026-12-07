@@ -1,0 +1,75 @@
+
+<x-layouts.app title="Create Student">
+    <h1>Create Student</h1>
+
+    <form action="{{ route('students.store') }}" method="POST">
+        @csrf
+
+        <div>
+            <label for="name">Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ old('name') }}"
+                required
+            >
+            @error('name')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+            >
+            @error('email')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="phone">Phone</label>
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                value="{{ old('phone') }}"
+                required
+            >
+            @error('phone')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="address">Address</label>
+            <textarea id="address" name="address">{{ old('address') }}</textarea>
+            @error('address')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="date_of_birth">Date of Birth</label>
+            <input
+                type="date"
+                id="date_of_birth"
+                name="date_of_birth"
+                value="{{ old('date_of_birth') }}"
+            >
+            @error('date_of_birth')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit" class="btn">Create Student</button>
+
+        <a href="{{ route('students.index') }}">Cancel</a>
+    </form>
+</x-layouts.app>
